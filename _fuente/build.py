@@ -32,9 +32,9 @@ def icon(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 
 WA_SVG = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.7-.5z"/></svg>'
 
-MARK = ('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#561530"/>'
-        '<path d="M11 33V17a9 9 0 0 1 18 0v16" fill="none" stroke="#fbf4f6" stroke-width="2.6"/>'
-        '<path d="M20 33V10.5l9 6.5v16z" fill="#ff6a47"/></svg>')
+MARK = ('<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#39250E"/>'
+        '<path d="M11 33V17a9 9 0 0 1 18 0v16" fill="none" stroke="#F4EFE9" stroke-width="2.6"/>'
+        '<path d="M20 33V10.5l9 6.5v16z" fill="#BD9C77"/></svg>')
 
 def wa_link(text="Hola Gabriela, quiero agendar una primera sesión."):
     from urllib.parse import quote
@@ -55,7 +55,7 @@ def head(title, desc, slug, depth, schema, og_type="website"):
     robots = "index, follow" if INDEXABLE else "noindex, nofollow"
     extra = ""
     if MODE == "artifact":
-        extra = f'\n<meta name="claude:search" content="{escape("Propuesta de sitio web para un estudio jurídico de una abogada en Santiago de Chile: portada, páginas por servicio (fraude bancario, licencias médicas rechazadas, sumarios administrativos), blog y contacto por WhatsApp. Diseño en vino oscuro y coral con tipografía serif. Maqueta navegable de un sitio de abogados.")}">'
+        extra = f'\n<meta name="claude:search" content="{escape("Propuesta de sitio web para un estudio jurídico de una abogada en Santiago de Chile: portada, páginas por servicio (fraude bancario, licencias médicas rechazadas, sumarios administrativos), blog y contacto por WhatsApp. Diseño en tonos café y arena con tipografía serif. Maqueta navegable de un sitio de abogados.")}">'
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
     return f"""<!DOCTYPE html>
 <html lang="es-CL">
@@ -75,11 +75,11 @@ def head(title, desc, slug, depth, schema, og_type="website"):
 <meta property="og:url" content="{canon(slug)}">
 <meta property="og:image" content="{SITE}/og-forza-legal.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#561530">
+<meta name="theme-color" content="#39250E">
 <link rel="icon" href="{rel(depth)}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{rel(depth)}assets/site.css">
 {lds}
 <!-- Google Analytics 4: reemplazar G-XXXXXXX por el ID real y descomentar.
@@ -118,7 +118,7 @@ def footer(depth):
 </div></section>
 <footer><div class="wrap">
 <div class="grid">
-<div><a class="logo" href="{href('', depth)}">{MARK}<b style="color:#fff">Forza Legal</b></a>
+<div><a class="logo" href="{href('', depth)}">{MARK}<b style="color:#F4EFE9">Forza Legal</b></a>
 <p style="margin-top:14px">Estudio jurídico de Gabriela Muñoz Nieto. Defensa frente a bancos, servicios públicos y empresas, con estrategia clara y acompañamiento directo.</p></div>
 <div><h3>Servicios</h3><ul>{svc}</ul></div>
 <div><h3>Recursos</h3><ul><li><a href="{href('blog', depth)}">Blog</a></li><li><a href="{href('', depth, '#preguntas')}">Preguntas frecuentes</a></li><li><a href="{href('politica-de-privacidad', depth)}">Política de privacidad</a></li></ul></div>
@@ -168,9 +168,9 @@ def faq_html(faqs):
     return "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q,a in faqs)
 
 DOOR_SVG = """<svg viewBox="0 0 400 500" aria-hidden="true">
-<defs><linearGradient id="lt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb29f" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a47" stop-opacity="0"/></linearGradient></defs>
-<path d="M48 500V190a152 152 0 0 1 304 0v310" fill="none" stroke="#ffb29f" stroke-opacity=".35" stroke-width="2"/>
-<path d="M352 500 400 470V210l-48-20z" fill="#3a0c1f"/>
+<defs><linearGradient id="lt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BD9C77" stop-opacity=".6"/><stop offset="1" stop-color="#BD9C77" stop-opacity="0"/></linearGradient></defs>
+<path d="M48 500V190a152 152 0 0 1 304 0v310" fill="none" stroke="#BD9C77" stroke-opacity=".4" stroke-width="2"/>
+<path d="M352 500 400 470V210l-48-20z" fill="#2a1a08"/>
 <path d="M352 190 400 210v260l-48 30z" fill="url(#lt)"/>
 </svg>"""
 
