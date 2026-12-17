@@ -9,7 +9,7 @@ import json, os, shutil, sys
 from html import escape
 from content import *
 
-MODE = sys.argv[1] if len(sys.argv) > 1 else "github"
+MODE = sys.argv[1] if len(sys.argv) > 1 else "github"  # artifact | github | prod | local
 OUT = os.path.join(os.path.dirname(__file__), "..", f"dist-{MODE}")
 SRC = os.path.dirname(__file__)
 INDEXABLE = MODE == "prod"
@@ -41,6 +41,10 @@ def wa_link(text="Hola Gabriela, quiero agendar una primera sesión."):
     return f"https://wa.me/{WA_NUM}?text={quote(text)}"
 
 def rel(depth): return "../" * depth
+
+def photo_src(depth):
+    """Vista previa: recorte local de la foto. GitHub/producción: la foto original de su sitio."""
+    return rel(depth) + "assets/abogada.jpg" if MODE in ("artifact", "local") else PHOTO
 
 def href(slug, depth, anchor=""):
     """Enlace interno. En GitHub/prod usa URLs limpias; en la vista previa apunta a index.html."""
@@ -77,9 +81,7 @@ def head(title, desc, slug, depth, schema, og_type="website"):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#39250E">
 <link rel="icon" href="{rel(depth)}favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap">
+<link rel="preload" href="{rel(depth)}assets/fonts/libre-baskerville-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel(depth)}assets/site.css">
 {lds}
 <!-- Google Analytics 4: reemplazar G-XXXXXXX por el ID real y descomentar.
@@ -200,7 +202,7 @@ def page_home():
 <div class="facts"><div><b>+10</b><span>años litigando</span></div><div><b>8</b><span>años en el sector público</span></div><div><b>24 h</b><span>hábiles para responderte</span></div></div>
 </div>
 <figure class="door" style="margin:0">{DOOR_SVG}
-<div class="photo"><div class="mono">GM</div><img src="{PHOTO}" alt="Gabriela Muñoz Nieto, abogada fundadora de Forza Legal" width="600" height="750" onerror="this.remove()"></div>
+<div class="photo"><div class="mono">GM</div><img src="{photo_src(d)}" alt="Gabriela Muñoz Nieto, abogada fundadora de Forza Legal" width="600" height="750" onerror="this.remove()"></div>
 <figcaption><b>Gabriela Muñoz Nieto</b>Abogada fundadora · docente universitaria</figcaption>
 </figure>
 </div></section>

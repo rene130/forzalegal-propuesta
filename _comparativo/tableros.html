@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Comparativo Forza Legal</title>
+<style>
+@font-face{font-family:LB;src:url(img/libre-baskerville-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:LB;src:url(img/libre-baskerville-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:P;src:url(img/poppins-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:P;src:url(img/poppins-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:P;src:url(img/poppins-latin-600-normal.woff2);font-weight:600}
+body{margin:0;background:#ddd;font-family:P,Arial,sans-serif;color:#3D2912}
+.board{width:1600px;background:#F7F5F2;margin:0 0 40px}
+.top{background:#39250E;color:#F4EFE9;padding:34px 56px 30px}
+.top small{color:#BD9C77;font-weight:600;font-size:18px}
+.top h1{font-family:LB;font-size:42px;margin:8px 0 6px;line-height:1.15}
+.top p{margin:0;font-size:19px;color:#e6ddd0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:36px 56px 44px}
+.lab{display:inline-block;font-weight:600;font-size:18px;padding:7px 18px;border-radius:99px;margin-bottom:16px}
+.hoy .lab{background:#B9B0A3;color:#39250E}
+.prop .lab{background:#BD9C77;color:#39250E}
+.shot{border:1px solid #d6ccbe;border-radius:12px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+ul{list-style:none;padding:0;margin:20px 0 0;font-size:18px;line-height:1.45}
+li{padding:8px 0 8px 34px;position:relative;border-bottom:1px solid #e6ddd0}
+li::before{position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.hoy li::before{content:"✕";background:#e9dcd6;color:#8a3b2a}
+.prop li::before{content:"✓";background:#e3eadb;color:#3f6b2a}
+.phones{display:flex;gap:18px}
+.phones .shot{flex:1}
+.foot{padding:0 56px 30px;font-size:15px;color:#846041}
+/* Google */
+.g{background:#fff;border:1px solid #d6ccbe;border-radius:12px;padding:22px 24px;font-family:Arial,sans-serif;color:#202124}
+.q{border:1px solid #dfe1e5;border-radius:24px;padding:11px 20px;font-size:17px;margin-bottom:18px;color:#202124}
+.r{margin:0 0 20px}
+.r .site{font-size:14px;color:#202124}
+.r .url{font-size:13px;color:#4d5156}
+.r .t{font-size:20px;color:#1a0dab;margin:3px 0}
+.r .d{font-size:14.5px;color:#4d5156;line-height:1.5}
+.ghost .t,.ghost .d,.ghost .site{color:#b5b5b5}
+.bar{height:12px;background:#ececec;border-radius:6px;margin:6px 0}
+.miss{border:2px dashed #8a3b2a;border-radius:10px;padding:16px 18px;color:#8a3b2a;font-size:16px;font-family:P,Arial,sans-serif;background:#fbf3f0}
+.hit{border:2px solid #BD9C77;border-radius:10px;padding:14px 16px;background:#fbf8f3}
+.tag{font-family:P,Arial;font-size:13px;font-weight:600;color:#846041;margin-bottom:6px}
+/* estructura */
+.tree{background:#fff;border:1px solid #d6ccbe;border-radius:12px;padding:24px;font-size:17px}
+.node{background:#39250E;color:#F4EFE9;border-radius:10px;padding:12px 16px;font-weight:600;margin-bottom:12px}
+.leaf{border:1px solid #d6ccbe;border-radius:8px;padding:9px 14px;margin:7px 0 7px 28px;background:#F7F5F2}
+.leaf b{color:#39250E}.leaf span{color:#846041;font-size:14px;display:block}
+.anchor{color:#9a8f80;margin:6px 0 6px 28px;font-size:16px}
+</style></head><body>
+
+<!-- 1. Google -->
+<section class="board" id="b1">
+<div class="top"><small>Comparativo 1 · Cómo te encuentra Google</small><h1>Hoy Google no puede mostrar la página. Con la propuesta, cada servicio compite por su búsqueda.</h1><p>Búsqueda de ejemplo: alguien que acaba de sufrir un fraude y busca ayuda.</p></div>
+<div class="cols">
+<div class="hoy"><span class="lab">Hoy</span>
+<div class="g"><div class="q">abogada fraude bancario santiago</div>
+<div class="r ghost"><div class="site">Otro estudio jurídico</div><div class="t">Abogados fraude bancario · Recupera tu dinero</div><div class="bar" style="width:92%"></div><div class="bar" style="width:70%"></div></div>
+<div class="r ghost"><div class="site">Otro estudio jurídico</div><div class="t">¿El banco no te devuelve? Te ayudamos</div><div class="bar" style="width:88%"></div><div class="bar" style="width:60%"></div></div>
+<div class="miss"><b>Forza Legal no aparece.</b><br>La página tiene la etiqueta <b>noindex</b>, que le pide a Google no mostrarla. Tampoco aparece al buscar el nombre de Gabriela.</div>
+</div>
+<ul><li>Bloqueada para Google (noindex)</li><li>Título solo "Forza Legal", sin descripción</li><li>Una sola página para 6 servicios distintos</li></ul></div>
+<div class="prop"><span class="lab">Propuesta</span>
+<div class="g"><div class="q">abogada fraude bancario santiago</div>
+<div class="hit"><div class="tag">Así se vería su resultado</div>
+<div class="r" style="margin:0"><div class="site">Forza Legal</div><div class="url">https://forzalegal.cl › fraude-bancario</div><div class="t">Abogada fraude bancario en Santiago | Ley 20.009 | Forza Legal</div><div class="d">¿El banco no te devuelve el dinero tras un fraude? Abogada especialista en Ley 20.009: reclamos, recursos de protección y defensa cuando el banco te demanda por culpa grave.</div></div></div>
+<div class="q" style="margin-top:22px">el banco dice que fue mi culpa fraude</div>
+<div class="hit"><div class="tag">Y el blog capta otras búsquedas</div>
+<div class="r" style="margin:0"><div class="site">Forza Legal</div><div class="url">https://forzalegal.cl › blog › culpa-grave-fraude-bancario</div><div class="t">Fraude bancario y culpa grave: cuándo el banco debe devolverte…</div><div class="d">El banco rechaza tu reclamo por fraude alegando culpa grave. Qué dice la Ley 20.009, quién debe probarla y qué han resuelto los tribunales en 2026.</div></div></div>
+</div>
+<ul><li>Abierta a Google, con sitemap y Search Console</li><li>Título y descripción escritos para cada búsqueda</li><li>Una página por servicio + artículos de blog</li></ul></div>
+</div>
+<p class="foot">Simulación. La posición en Google no se puede garantizar: depende de la competencia, de las reseñas y del tiempo. Lo normal es ver resultados entre 3 y 6 meses después de publicar.</p>
+</section>
+
+<!-- 2. Portada -->
+<section class="board" id="b2">
+<div class="top"><small>Comparativo 2 · Portada en computador</small><h1>Misma paleta, tipografías y foto. Lo que cambia es lo que Google y el cliente entienden en 5 segundos.</h1><p>Se mantienen sus colores, tipografías, foto y frase. Se agrega lo que el texto de hoy no dice.</p></div>
+<div class="cols">
+<div class="hoy"><span class="lab">Hoy</span><div class="shot"><img src="img/antes-escritorio.jpg"></div>
+<ul><li>No menciona licencias médicas, el servicio nuevo</li><li>No dice que atiende online en todo Chile</li><li>Sin enlaces a páginas de servicio ni a un blog</li></ul></div>
+<div class="prop"><span class="lab">Propuesta</span><div class="shot"><img src="img/despues-escritorio.png"></div>
+<ul><li>Texto con las palabras que la gente busca</li><li>"Atención online en todo Chile" amplía el mercado a regiones</li><li>Menú con licencias médicas y blog, y WhatsApp siempre visible</li></ul></div>
+</div></section>
+
+<!-- 3. Celular -->
+<section class="board" id="b3"><style>#b3 .cols{grid-template-columns:1fr 2fr}</style>
+<div class="top"><small>Comparativo 3 · Servicios en el celular</small><h1>Hoy cada servicio es una tarjeta. En la propuesta, cada servicio es una página completa.</h1><p>La mayoría de las personas busca un abogado desde el celular, justo después del problema.</p></div>
+<div class="cols">
+<div class="hoy"><span class="lab">Hoy</span><div class="phones"><div class="shot"><img src="img/antes-celular-servicios.jpg"></div></div>
+<ul><li>Tarjeta sin enlace: no hay dónde profundizar</li><li>Sin plazos ni preguntas frecuentes</li><li>Google no tiene una página que mostrar para "fraude bancario"</li></ul></div>
+<div class="prop"><span class="lab">Propuesta</span><div class="phones"><div class="shot"><img src="img/despues-celular-servicios.png"></div><div class="shot"><img src="img/despues-celular-fraude.png"></div></div>
+<ul><li>Tarjeta que lleva a su propia página</li><li>Plazos clave, cómo te ayudo y preguntas frecuentes</li><li>Una página que Google puede posicionar</li></ul></div>
+</div></section>
+
+<!-- 4. Estructura -->
+<section class="board" id="b4">
+<div class="top"><small>Comparativo 4 · Estructura del sitio</small><h1>De 1 página a 13 páginas: más puertas de entrada desde Google.</h1><p>Google posiciona páginas, no secciones. Cada página nueva puede aparecer en búsquedas distintas.</p></div>
+<div class="cols">
+<div class="hoy"><span class="lab">Hoy · 1 página</span>
+<div class="tree"><div class="node">forzalegal.cl (todo en la portada)</div>
+<div class="anchor">#sobre-mi</div><div class="anchor">#servicios (6 servicios en tarjetas)</div><div class="anchor">#testimonios</div><div class="anchor">#proceso</div><div class="anchor">#contacto</div>
+<div class="anchor" style="margin-top:14px">Política de privacidad (?page_id=4567)</div></div>
+<ul><li>Las secciones con # no cuentan como páginas para Google</li><li>Sin blog</li></ul></div>
+<div class="prop"><span class="lab">Propuesta · 13 páginas</span>
+<div class="tree"><div class="node">forzalegal.cl</div>
+<div class="leaf"><b>/fraude-bancario/</b><span>abogado fraude bancario · Ley 20.009</span></div>
+<div class="leaf"><b>/licencia-medica-rechazada/</b><span>licencia rechazada · COMPIN · SUSESO</span></div>
+<div class="leaf"><b>/sumario-administrativo/</b><span>sumario · descargos · Ley Karin</span></div>
+<div class="leaf"><b>/funcionarios-de-la-salud/</b><span>sumario médico · becas · salud incompatible</span></div>
+<div class="leaf"><b>/derecho-del-consumidor/</b><span>demanda SERNAC · Juzgado de Policía Local</span></div>
+<div class="leaf"><b>/datos-personales/</b> · <b>/capacitaciones/</b><span>empresas e instituciones</span></div>
+<div class="leaf"><b>/blog/</b> + 2 artículos<span>2 artículos nuevos al mes</span></div>
+<div class="leaf"><b>/politica-de-privacidad/</b> · sitemap.xml<span>direcciones limpias</span></div></div>
+<ul><li>Cada página apunta a búsquedas distintas</li><li>El blog suma páginas nuevas cada mes</li></ul></div>
+</div></section>
+</body></html>
