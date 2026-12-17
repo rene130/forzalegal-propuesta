@@ -166,6 +166,11 @@ def faq_ld(faqs):
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
         {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
 
+def proof_html(s):
+    if not s.get("proof"): return ""
+    items = "".join(f'<li><a href="{u}" rel="noopener">{escape(t)}</a></li>' for t,u in s["proof"])
+    return f'<div class="proof"><h3>Lo que están resolviendo los tribunales</h3><ul>{items}</ul></div>'
+
 def faq_html(faqs):
     return "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q,a in faqs)
 
@@ -252,7 +257,13 @@ def page_home():
 <p class="note">Maqueta: los textos de los testimonios se copian del sitio actual. Ideal sumar reseñas de Google.</p>
 </div></section>
 
-<section class="band" id="preguntas"><div class="wrap" style="max-width:860px">
+<section class="band" id="blog"><div class="wrap">
+<div class="head"><p class="kicker">Blog</p><h2>Guías claras para problemas legales reales</h2><p class="lead">Qué hacer, en qué plazo y ante quién. Un artículo nuevo cada dos semanas.</p></div>
+<div class="grid g2">{post_cards(d)}</div>
+<div class="btns"><a class="btn btn-ghost" href="{href('blog', d)}">Ver todos los artículos</a></div>
+</div></section>
+
+<section class="band soft" id="preguntas"><div class="wrap" style="max-width:860px">
 <div class="head"><p class="kicker">Preguntas frecuentes</p><h2>Antes de escribirme</h2></div>
 <div class="faq">{faq_html(HOME_FAQS)}</div>
 </div></section>
@@ -284,6 +295,9 @@ def page_home():
 """ + footer(d)
     return h + body + close(True)
 
+def post_cards(d):
+    return "".join(f'<a class="card" href="{href("blog/"+p["slug"], d)}"><span class="tag">{next(s["name"] for s in SERVICES if s["slug"]==p["service"])}</span><h3>{p["title"]}</h3><p>{p["desc"]}</p><span class="more">Leer · {p["read"]} →</span></a>' for p in POSTS)
+
 def page_service(s):
     d = 1
     url = canon(s["slug"])
@@ -313,6 +327,7 @@ def page_service(s):
 <h2>¿Te pasó alguna de estas situaciones?</h2>
 <ul>{sit}</ul>
 <div class="deadline" id="plazos"><p>{s['deadline']}</p></div>
+{proof_html(s)}
 <h2>Cómo te ayudo</h2>
 <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">{how}</ol>
 <h2 id="preguntas">Preguntas frecuentes</h2>
@@ -354,26 +369,41 @@ def page_post(p):
     slug = "blog/" + p["slug"]
     svc = next(s for s in SERVICES if s["slug"] == p["service"])
     schema = [
-      {"@context":"https://schema.org","@type":"BlogPosting","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"dateModified":p["date"],"inLanguage":"es-CL",
-       "author":{"@id":f"{SITE}/#gabriela","@type":"Person","name":"Gabriela Muñoz Nieto"},"publisher":{"@id":f"{SITE}/#estudio"},"mainEntityOfPage":canon(slug)},
+      {"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p["desc"],"datePublished":p["date"],"dateModified":p["date"],"inLanguage":"es-CL",
+       "author":{"@type":"Person","@id":f"{SITE}/#gabriela","name":"Gabriela Muñoz Nieto"},"publisher":{"@id":f"{SITE}/#estudio"},"mainEntityOfPage":canon(slug)},
+      faq_ld(p["faqs"]),
       crumbs_ld([("Inicio", f"{SITE}/"), ("Blog", canon("blog")), (p["title"], canon(slug))]),
     ]
     h = head(p["seo"] + " | Forza Legal", p["desc"], slug, d, schema, "article")
+    toc = "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i,t,_ in p["sections"])
+    secs = "".join(f'<h2 id="{i}">{escape(t)}</h2>{body}' for i,t,body in p["sections"])
+    srcs = "".join(f'<li><a href="{u}" rel="noopener">{escape(t)}</a></li>' for t,u in p["sources"])
+    more = "".join(f'<li><a href="{href("blog/"+o["slug"], d)}">{o["title"]}</a></li>' for o in POSTS if o is not p)
+    wa = wa_link(p["wa"])
     body = header(d) + f"""
 <section class="phero"><div class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="{href('', d)}">Inicio</a> / <a href="{href('blog', d)}">Blog</a></nav>
 <h1>{p['title']}</h1>
-<p class="post-meta">Gabriela Muñoz Nieto · {p['date_txt']} · {p['read']} de lectura</p>
+<p class="lead">{p['desc']}</p>
+<p class="post-meta">Gabriela Muñoz Nieto, abogada · {p['date_txt']} · {p['read']} de lectura</p>
 </div></section>
 <section class="band"><div class="wrap cols">
-<article class="article">{p['body']}
+<article class="article">
+<nav class="toc" aria-label="En este artículo"><b>En este artículo</b><ol>{toc}</ol></nav>
+{secs}
+<h2 id="preguntas">Preguntas frecuentes</h2>
+<div class="faq">{faq_html(p['faqs'])}</div>
+<div class="deadline"><p><b>¿Te está pasando ahora?</b> Revisamos tu caso en una primera sesión y te digo qué opciones tienes antes de que venzan los plazos.</p>
+<div class="btns" style="margin-top:14px"><a class="btn btn-wa" data-wa href="{wa}">{WA_SVG.replace('<svg','<svg width="20" height="20"')} Escríbeme por WhatsApp</a></div></div>
+<h2>Fuentes</h2><ul class="src">{srcs}</ul>
+<h2>Más artículos</h2><ul>{more}</ul>
 <p class="disclaimer">Este artículo es información general y no reemplaza una asesoría para tu caso. Los plazos pueden variar según la fecha de los hechos y la normativa vigente.</p>
 </article>
 <aside class="aside">
 <h3>¿Te está pasando?</h3>
 <p style="color:var(--mute);font-size:15.5px">Revisamos tu caso en una primera sesión y te digo qué opciones tienes.</p>
 <a class="btn btn-acc" href="{href(svc['slug'], d)}">{svc['name']}</a>
-<a class="btn btn-wa" data-wa href="{wa_link()}">{WA_SVG.replace('<svg','<svg width="20" height="20"')} WhatsApp</a>
+<a class="btn btn-wa" data-wa href="{wa}">{WA_SVG.replace('<svg','<svg width="20" height="20"')} WhatsApp</a>
 </aside>
 </div></section>
 """ + footer(d)

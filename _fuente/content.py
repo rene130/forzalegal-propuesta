@@ -36,6 +36,11 @@ SERVICES = [
       ("¿Cuánto cuesta?", "La primera sesión tiene un valor fijo y en ella sales con un diagnóstico y una propuesta de honorarios por escrito, sin sorpresas."),
     ],
     blog="culpa-grave-fraude-bancario",
+    proof=[
+      ("Corte Suprema rechaza demanda de banco contra cliente víctima de transferencias fraudulentas (oct. 2026)", "https://www.diarioconstitucional.cl/2026/10/15/demanda-de-banco-contra-cliente-victima-de-transferencias-fraudulentas-se-rechaza-por-corte-suprema/"),
+      ("Corte de Santiago rechaza demanda de banco contra cliente víctima de fraude (oct. 2026)", "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/149665"),
+      ("Corte de Santiago rechaza demanda de Banco de Chile contra cliente víctima de fraude informático (nov. 2026)", "https://www.diarioconstitucional.cl/judicial/corte-de-santiago-rechaza-demanda-de-banco-de-chile-contra-cliente-victima-de-fraude-informatico"),
+    ],
   ),
   dict(
     slug="licencia-medica-rechazada", icon="doc", name="Licencias médicas rechazadas", new=True,
@@ -231,54 +236,78 @@ HOME_FAQS = [
   ("¿En cuánto tiempo respondes?", "En un máximo de 24 horas hábiles."),
 ]
 
+# Formato de artículo copiado de lo que funciona en blindamax.cl:
+# título como pregunta + "Guía 2026", descripción que responde de entrada, subtítulos como preguntas,
+# índice, preguntas frecuentes con datos estructurados, fuentes oficiales y "más artículos".
 POSTS = [
   dict(
     slug="licencia-medica-rechazada-pasos-y-plazos",
-    title="Me rechazaron la licencia médica: pasos y plazos para reclamar",
-    seo="Licencia médica rechazada: cómo reclamar ante COMPIN, Isapre y SUSESO (pasos y plazos)",
-    desc="Qué hacer si te rechazan la licencia médica: diferencias entre Fonasa e Isapre, plazos para reclamar ante COMPIN y cuándo apelar a la SUSESO.",
-    date="2026-12-17", date_txt="17 de diciembre de 2026", service="licencia-medica-rechazada", read="5 min",
-    body="""
-<p>Recibir la notificación de que te rechazaron una licencia médica es angustiante: además de estar enfermo, ves cómo te descuentan días de sueldo. La buena noticia es que el rechazo se puede reclamar, y un reclamo bien preparado cambia muchos resultados.</p>
-<h2>1. Lee el motivo del rechazo</h2>
-<p>La resolución indica por qué se rechazó o redujo la licencia. Los motivos más comunes son reposo injustificado, presentación fuera de plazo, incumplimiento del reposo y diagnóstico irrecuperable. Cada motivo pide antecedentes distintos, así que este es el punto de partida.</p>
-<h2>2. Identifica tu camino: Fonasa o Isapre</h2>
-<ul>
-<li><b>Si eres de Fonasa:</b> primero se presenta un recurso de reposición ante la misma COMPIN. Si vuelve a rechazar, puedes apelar ante la Superintendencia de Seguridad Social (SUSESO).</li>
-<li><b>Si eres de Isapre:</b> si la Isapre rechazó o redujo tu licencia, tienes 15 días hábiles para reclamar ante la COMPIN, contados desde que recibiste la resolución. Después vienen la reposición ante la COMPIN y la apelación ante la SUSESO.</li>
-</ul>
-<h2>3. Reúne los antecedentes correctos</h2>
-<p>El reclamo debe responder exactamente al motivo del rechazo. Normalmente necesitarás un informe actualizado de tu médico tratante, exámenes y, si el problema fue el plazo, el comprobante de entrega de la licencia al empleador.</p>
-<h2>4. Presenta el reclamo en línea</h2>
-<p>Tanto la COMPIN como la SUSESO reciben reclamos en sus sitios web con ClaveÚnica. Guarda el comprobante y anota la fecha.</p>
-<h2>5. ¿Y lo que me descontaron?</h2>
-<p>Si la licencia se autoriza, la SUSESO o la COMPIN instruyen que se deje sin efecto el rechazo y nace el derecho al subsidio por incapacidad laboral. Ahí corresponde gestionar el pago de lo descontado.</p>
-<h2>Cuándo conviene un abogado</h2>
-<p>Si ya te rechazaron una reposición, si los montos son importantes o si eres funcionario público y el rechazo puede afectar tu carrera (por ejemplo, en una declaración de salud incompatible), una asesoría temprana evita perder plazos y argumentos.</p>
-""",
+    title="Me rechazaron la licencia médica: ¿qué hago? Pasos y plazos para reclamar",
+    seo="Licencia médica rechazada: cómo reclamar ante COMPIN, Isapre y SUSESO (Guía 2026)",
+    desc="Sí, puedes reclamar. Si eres de Isapre tienes 15 días hábiles para reclamar ante la COMPIN; si eres de Fonasa, primero pides reposición a la COMPIN y luego apelas a la SUSESO. Te explicamos cómo.",
+    date="2026-12-17", date_txt="17 de diciembre de 2026", service="licencia-medica-rechazada", read="6 min",
+    wa="Hola Gabriela, me rechazaron una licencia médica y quiero revisar mi caso.",
+    sections=[
+      ("motivo", "¿Por qué me rechazaron la licencia?", "<p>La resolución dice el motivo. Los más comunes son reposo injustificado, presentación fuera de plazo, incumplimiento del reposo y diagnóstico irrecuperable. Cada motivo pide antecedentes distintos, así que todo parte por leer bien esa resolución.</p>"),
+      ("donde", "¿Dónde reclamo: COMPIN, Isapre o SUSESO?", "<ul><li><b>Si eres de Fonasa:</b> primero presentas un recurso de reposición ante la misma COMPIN. Si vuelve a rechazar, apelas ante la Superintendencia de Seguridad Social (SUSESO).</li><li><b>Si eres de Isapre:</b> si la Isapre rechazó o redujo tu licencia, tienes 15 días hábiles para reclamar ante la COMPIN, contados desde que recibiste la resolución. Después vienen la reposición ante la COMPIN y la apelación ante la SUSESO.</li></ul>"),
+      ("documentos", "¿Qué documentos necesito?", "<p>El reclamo debe responder exactamente al motivo del rechazo. Normalmente vas a necesitar un informe actualizado de tu médico tratante, exámenes y, si el problema fue el plazo, el comprobante de entrega de la licencia al empleador.</p>"),
+      ("como", "¿Cómo presento el reclamo?", "<p>La COMPIN y la SUSESO reciben reclamos en sus sitios web con ClaveÚnica. Guarda el comprobante y anota la fecha: desde ahí se cuentan los plazos siguientes.</p>"),
+      ("sueldo", "¿Me devuelven lo que me descontaron?", "<p>Si la licencia se autoriza, se deja sin efecto el rechazo y nace el derecho al subsidio por incapacidad laboral. Ahí corresponde gestionar el pago de lo descontado.</p>"),
+      ("abogado", "¿Cuándo conviene un abogado?", "<p>Si ya te rechazaron una reposición, si los montos son importantes o si eres funcionario público y el rechazo puede afectar tu carrera (por ejemplo, en una declaración de salud incompatible), una asesoría temprana evita perder plazos y argumentos.</p>"),
+    ],
+    faqs=[
+      ("¿Cuánto tiempo tengo para reclamar una licencia rechazada por la Isapre?", "Tienes 15 días hábiles desde que recibiste la resolución para reclamar ante la COMPIN."),
+      ("¿Puedo reclamar sin abogado?", "Sí. El trámite se hace en línea con ClaveÚnica. Un abogado ayuda cuando ya hubo un rechazo previo, los montos son altos o hay efectos en tu trabajo."),
+      ("¿Qué pasa si la SUSESO me da la razón?", "La SUSESO instruye que se deje sin efecto el rechazo y se autorice la licencia, lo que da derecho al subsidio por incapacidad laboral."),
+    ],
+    sources=[
+      ("ChileAtiende: reclamo contra una Isapre por licencia rechazada o reducida", "https://www.chileatiende.gob.cl/fichas/682-apelar-contra-una-isapre-el-rechazo-o-la-reduccion-de-una-licencia-medica"),
+      ("SUSESO: cómo apelar una licencia rechazada por la COMPIN", "https://www.suseso.gob.cl/605/w3-article-738810.html"),
+    ],
   ),
   dict(
     slug="culpa-grave-fraude-bancario",
-    title="El banco dice que fue tu culpa: qué es la culpa grave en un fraude bancario",
-    seo="Fraude bancario y culpa grave: cuándo el banco debe devolverte el dinero (Ley 20.009)",
-    desc="El banco rechaza tu reclamo por fraude alegando culpa grave. Qué dice la Ley 20.009, quién debe probarla y qué han resuelto los tribunales en 2026.",
-    date="2026-12-17", date_txt="17 de diciembre de 2026", service="fraude-bancario", read="4 min",
-    body="""
-<p>Es la respuesta más común de los bancos ante un fraude: “usted entregó sus claves, por lo tanto actuó con culpa grave”. Pero que el banco lo diga no significa que sea así.</p>
-<h2>Qué dice la ley</h2>
-<p>La Ley 20.009 obliga al banco a cancelar los cargos o restituir los fondos de las operaciones que el cliente no reconoce, dentro de plazos breves. Si el banco cree que hubo dolo o culpa grave del cliente, no basta con negarse: debe llevar el caso a un tribunal y probarlo.</p>
-<h2>Culpa grave no es cualquier error</h2>
-<p>La culpa grave es un descuido muy grosero, muy por encima de un error común. Durante 2026, la Corte de Apelaciones de Santiago y la Corte Suprema rechazaron varias demandas de bancos contra clientes víctimas de fraude porque el banco no logró acreditar esa culpa grave, por ejemplo cuando el cliente presionó un enlace que imitaba bien al banco.</p>
-<h2>Qué hacer si te pasó</h2>
-<ul>
-<li>Avisa al banco de inmediato y bloquea tus productos.</li>
-<li>Haz la denuncia y guarda el comprobante.</li>
-<li>Reclama por escrito las operaciones que no reconoces dentro del plazo legal.</li>
-<li>Guarda mensajes, correos, capturas y el historial de llamadas.</li>
-<li>Si el banco rechaza o no responde, busca asesoría antes de que venzan los plazos.</li>
-</ul>
-<h2>Si el banco te demanda</h2>
-<p>Recibir una demanda del banco en el Juzgado de Policía Local asusta, pero es justamente el escenario donde el banco debe probar lo que afirma. Una buena defensa revisa los resguardos de seguridad que el banco debió tener y no tuvo.</p>
-""",
+    title="¿El banco dice que fue tu culpa? Qué es la culpa grave en un fraude bancario",
+    seo="Fraude bancario y culpa grave: cuándo el banco debe devolverte el dinero (Guía 2026)",
+    desc="No basta con que el banco lo diga: si cree que hubo culpa grave, debe probarlo ante un tribunal. Qué dice la Ley 20.009, los plazos para reclamar y qué han resuelto los tribunales en 2026.",
+    date="2026-12-17", date_txt="17 de diciembre de 2026", service="fraude-bancario", read="5 min",
+    wa="Hola Gabriela, sufrí un fraude bancario y el banco no me devuelve el dinero.",
+    sections=[
+      ("ley", "¿Qué dice la Ley 20.009?", "<p>La ley obliga al banco a cancelar los cargos o restituir los fondos de las operaciones que el cliente no reconoce, dentro de plazos breves. Si el banco cree que hubo dolo o culpa grave del cliente, no basta con negarse: debe llevar el caso a un tribunal y probarlo.</p>"),
+      ("plazos", "¿Cuánto tiempo tengo para reclamar?", "<p>Desde que das aviso al banco tienes 30 días hábiles para reclamar las operaciones que no reconoces. Hoy el reclamo va con la denuncia y una declaración jurada, y el banco tiene 10 días hábiles para restituir hasta 35 UF (15 si fueron giros en cajero o avances), más 7 días hábiles para el monto que exceda.</p>"),
+      ("culpa", "¿Qué es la culpa grave?", "<p>Es un descuido muy grosero, muy por encima de un error común. Durante 2026, la Corte de Apelaciones de Santiago y la Corte Suprema rechazaron varias demandas de bancos contra clientes víctimas de fraude porque el banco no logró acreditarla, por ejemplo cuando el cliente presionó un enlace que imitaba bien al banco.</p>"),
+      ("hacer", "¿Qué hago si me pasó?", "<ul><li>Avisa al banco de inmediato y bloquea tus productos.</li><li>Haz la denuncia y guarda el comprobante.</li><li>Reclama por escrito las operaciones que no reconoces dentro del plazo.</li><li>Guarda mensajes, correos, capturas y el historial de llamadas.</li><li>Si el banco rechaza o no responde, busca asesoría antes de que venzan los plazos.</li></ul>"),
+      ("demanda", "¿Y si el banco me demanda?", "<p>Recibir una demanda del banco en el Juzgado de Policía Local asusta, pero es justamente donde el banco debe probar lo que afirma. Una buena defensa revisa los resguardos de seguridad que el banco debió tener y no tuvo.</p>"),
+    ],
+    faqs=[
+      ("¿El banco puede negarse a devolver el dinero de un fraude?", "Solo siguiendo el procedimiento de la Ley 20.009. Si alega dolo o culpa grave del cliente, debe probarlo ante un tribunal."),
+      ("¿Hacer clic en un enlace falso es culpa grave?", "No necesariamente. Varios fallos de 2026 rechazaron demandas de bancos en casos de enlaces que imitaban bien al banco."),
+      ("¿Dónde reclamo si el banco no responde?", "Además del reclamo al banco, se puede recurrir de protección o accionar ante el Juzgado de Policía Local, según el caso."),
+    ],
+    sources=[
+      ("CMF Educa: Ley de Fraudes", "https://www.cmfchile.cl/educa/621/w3-article-29826.html"),
+      ("SERNAC: plazos de restitución tras un fraude", "https://www.sernac.cl/604/w3-article-86521.html"),
+      ("Diario Constitucional: Corte Suprema rechaza demanda de banco contra cliente víctima de transferencias fraudulentas (15-10-2026)", "https://www.diarioconstitucional.cl/2026/10/15/demanda-de-banco-contra-cliente-victima-de-transferencias-fraudulentas-se-rechaza-por-corte-suprema/"),
+    ],
   ),
+]
+
+# Plan de artículos (calendario editorial), mezcla de guías permanentes y temas de actualidad, como el blog de BlindaMax.
+BLOG_PLAN = [
+  ("Guía", "¿Qué hacer en las primeras 24 horas después de un fraude bancario?"),
+  ("Guía", "¿Me pueden descontar el sueldo si me rechazan la licencia médica?"),
+  ("Guía", "Me notificaron un sumario administrativo: ¿qué hago en los primeros 5 días?"),
+  ("Guía", "¿Cómo se presentan los descargos en un sumario? Estructura y errores comunes"),
+  ("Guía", "Ley Karin en el sector público: ¿cómo funciona la denuncia y qué derechos tengo?"),
+  ("Guía", "Licencia rechazada por reposo injustificado: qué antecedentes pedirle a tu médico"),
+  ("Guía", "Phishing, SIM swap y llamadas falsas: cómo te roban y qué dice la ley"),
+  ("Guía", "¿Qué es la declaración de salud incompatible y se puede impugnar?"),
+  ("Guía", "Becas de especialidad: ¿qué pasa si no cumples el período asistencial?"),
+  ("Guía", "Ley 21.719 de datos personales: checklist para pymes antes de octubre de 2027"),
+  ("Actualidad", "Comentario de fallo: Corte Suprema y culpa grave del cliente (cada fallo relevante)"),
+  ("Actualidad", "Cifras de reclamos por fraude en la CMF: qué bancos y qué montos"),
+  ("Actualidad", "Temporada de licencias de invierno: por qué aumentan los rechazos"),
+  ("Actualidad", "Estafas de fin de año y Black Friday: cómo protegerte y qué reclamar"),
+  ("Actualidad", "Cambios en la Ley de Fraudes: qué cambió para el cliente"),
+  ("Actualidad", "Dictámenes de Contraloría del mes sobre sumarios y funcionarios"),
 ]
