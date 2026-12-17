@@ -259,7 +259,7 @@ def page_home():
 
 <section class="band" id="blog"><div class="wrap">
 <div class="head"><p class="kicker">Blog</p><h2>Guías claras para problemas legales reales</h2><p class="lead">Qué hacer, en qué plazo y ante quién. Un artículo nuevo cada dos semanas.</p></div>
-<div class="grid g2">{post_cards(d)}</div>
+<div class="grid g2">{post_cards(d, POSTS[2:6])}</div>
 <div class="btns"><a class="btn btn-ghost" href="{href('blog', d)}">Ver todos los artículos</a></div>
 </div></section>
 
@@ -295,8 +295,9 @@ def page_home():
 """ + footer(d)
     return h + body + close(True)
 
-def post_cards(d):
-    return "".join(f'<a class="card" href="{href("blog/"+p["slug"], d)}"><span class="tag">{next(s["name"] for s in SERVICES if s["slug"]==p["service"])}</span><h3>{p["title"]}</h3><p>{p["desc"]}</p><span class="more">Leer · {p["read"]} →</span></a>' for p in POSTS)
+def post_cards(d, posts=None):
+    posts = POSTS if posts is None else posts
+    return "".join(f'<a class="card" href="{href("blog/"+p["slug"], d)}"><span class="tag">{next(s["name"] for s in SERVICES if s["slug"]==p["service"])}</span><h3>{p["title"]}</h3><p>{p["desc"]}</p><span class="more">Leer · {p["read"]} →</span></a>' for p in posts)
 
 def page_service(s):
     d = 1
@@ -309,10 +310,10 @@ def page_service(s):
     h = head(s["title"], s["desc"], s["slug"], d, schema)
     sit = "".join(f"<li>{x}</li>" for x in s["situations"])
     how = "".join(f"<li><h3>{t}</h3><p>{p}</p></li>" for t,p in s["how"])
+    rel_posts = [p for p in POSTS if p["service"] == s["slug"]]
     blog = ""
-    if s.get("blog"):
-        p = next(x for x in POSTS if x["slug"] == s["blog"])
-        blog = f'<h2>Para leer</h2><p><a href="{href("blog/"+p["slug"], d)}">{p["title"]} →</a></p>'
+    if rel_posts:
+        blog = '<h2>Para leer</h2><ul>' + "".join(f'<li><a href="{href("blog/"+p["slug"], d)}">{p["title"]}</a></li>' for p in rel_posts) + '</ul>'
     others = "".join(f'<li><a href="{href(o["slug"], d)}">{o["name"]}</a></li>' for o in SERVICES if o is not s)
     wa = wa_link(f"Hola Gabriela, quiero consultar por un caso de {s['name'].lower()}.")
     body = header(d) + f"""
@@ -378,7 +379,8 @@ def page_post(p):
     toc = "".join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i,t,_ in p["sections"])
     secs = "".join(f'<h2 id="{i}">{escape(t)}</h2>{body}' for i,t,body in p["sections"])
     srcs = "".join(f'<li><a href="{u}" rel="noopener">{escape(t)}</a></li>' for t,u in p["sources"])
-    more = "".join(f'<li><a href="{href("blog/"+o["slug"], d)}">{o["title"]}</a></li>' for o in POSTS if o is not p)
+    others = sorted([o for o in POSTS if o is not p], key=lambda o: o["service"] != p["service"])[:4]
+    more = "".join(f'<li><a href="{href("blog/"+o["slug"], d)}">{o["title"]}</a></li>' for o in others)
     wa = wa_link(p["wa"])
     body = header(d) + f"""
 <section class="phero"><div class="wrap">
